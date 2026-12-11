@@ -81,6 +81,7 @@ body.lang-de .en{display:none}
   <a href="#mqttpush">MQTT-Push</a>
   <a href="#pin"><span class="en">Meter PIN</span><span class="de">Zähler-PIN</span></a>
   <a href="#options"><span class="en">Settings file</span><span class="de">Einstellungsdatei</span></a>
+  <a href="#tips"><span class="en">Tips</span><span class="de">Tipps</span></a>
   <a href="#trouble"><span class="en">Troubleshooting</span><span class="de">Fehlersuche</span></a>
 </nav>
 
@@ -170,7 +171,7 @@ body.lang-de .en{display:none}
 </div>
 <figure>
 <a href="img/console.png" target="_blank"><img src="img/console.png" width="400" alt="TinyC Console with slots and repository" loading="lazy"></a>
-<figcaption><span class="en"><b>1</b> your programs: &#x25B6; start, &#x25A0; stop, &#x21BB; restart, &#x23CF; remove, <b>A</b> start automatically (green = on) &middot; <b>2</b> the repository &middot; <b>3</b> choose the program and the slot &middot; <b>4</b> loads it</span><span class="de"><b>1</b> deine Programme: &#x25B6; starten, &#x25A0; stoppen, &#x21BB; neu starten, &#x23CF; entfernen, <b>A</b> automatisch starten (grün = an) &middot; <b>2</b> das Repository &middot; <b>3</b> Programm und Slot wählen &middot; <b>4</b> lädt es</span></figcaption>
+<figcaption><span class="en"><b>1</b> your programs: &#x25B6; start, &#x25A0; stop, &#x21BB; restart, &#x23CF; remove, <b>A</b> start automatically (green = on); below the name &#x1F4BE; / &#x26A1; where the program lives (<a href="#flash">tip</a>); the orange button means a newer version is in the repository, one click updates it &middot; <b>2</b> the repository &middot; <b>3</b> choose the program and the slot &middot; <b>4</b> loads it</span><span class="de"><b>1</b> deine Programme: &#x25B6; starten, &#x25A0; stoppen, &#x21BB; neu starten, &#x23CF; entfernen, <b>A</b> automatisch starten (grün = an); unter dem Namen &#x1F4BE; / &#x26A1;, wo das Programm liegt (<a href="#flash">Tipp</a>); der orange Knopf heißt: im Repository gibt es eine neuere Version, ein Klick aktualisiert sie &middot; <b>2</b> das Repository &middot; <b>3</b> Programm und Slot wählen &middot; <b>4</b> lädt es</span></figcaption>
 </figure>
 </section>
 
@@ -681,7 +682,7 @@ DIR=/Tasmota</pre>
 <tr><th>-3</th><td>Login refused by ftp-server. Check user, password or write permission to directory on ftp-server.</td></tr>
 <tr><th>-6</th><td>Wrong folder, or the user may not write there.</td></tr>
 <tr><th>-11</th><td><code>/ftp.cfg</code> is missing, or has no <code>HOST=</code> line.</td></tr>
-<tr><th>-12</th><td>Not enough free RAM to start the backup.</td></tr>
+<tr><th>-12</th><td>Not enough free RAM to start the backup. Tip: <a href="#flash">run the program from the flash</a>, that frees 40-55 KB.</td></tr>
 <tr><th>-13</th><td>The backup stopped with an error. The Tasmota log says more (<code>TCC: workerVM</code>). With <code>Bounds error</code> and <code>ctx=bkWork</code> in the log, the image is too old (before 12.10.2026): install a newer one.</td></tr>
 </table>
 <p>The exact answer of the server is in the Tasmota log (<code>TCC: ftp &hellip;</code>).</p>
@@ -736,7 +737,7 @@ DIR=/Tasmota</pre>
 <tr><th>-3</th><td>Anmeldung vom ftp server abgelehnt. Benutzer, Passwort oder Schreibberechtigung auf ftp-server Verzeichnis prüfen.</td></tr>
 <tr><th>-6</th><td>Ordner falsch, oder der Benutzer darf dort nicht schreiben.</td></tr>
 <tr><th>-11</th><td><code>/ftp.cfg</code> fehlt, oder es fehlt die Zeile <code>HOST=</code>.</td></tr>
-<tr><th>-12</th><td>Zu wenig freier RAM, um die Sicherung zu starten.</td></tr>
+<tr><th>-12</th><td>Zu wenig freier RAM, um die Sicherung zu starten. Tipp: <a href="#flash">Programm aus dem Flash starten</a>, das macht 40-55 KB frei.</td></tr>
 <tr><th>-13</th><td>Die Sicherung ist mit einem Fehler abgebrochen. Mehr steht im Tasmota-Log (<code>TCC: workerVM</code>). Steht dort <code>Bounds error</code> und <code>ctx=bkWork</code>, ist das Image zu alt (vor dem 12.10.2026). Spiel ein neueres auf.</td></tr>
 </table>
 <p>Die genaue Antwort des Servers steht im Tasmota-Log (<code>TCC: ftp &hellip;</code>).</p>
@@ -927,6 +928,34 @@ SMOOTH=0</pre></li>
 <p>Meistens korrigiert man nur die Anfangsstände. Setzt du <code>imp_day</code> auf den Zählerstand um Mitternacht, stimmt der heutige Verbrauch wieder.</p>
 <p class="warn">Lösche die Datei nicht, um etwas zurückzusetzen. Sie wird aus den Daten des laufenden Programms neu geschrieben, und das können nach einem Programmwechsel Nullen sein.</p>
 <p>Die Datei wird nur geschrieben, wenn sich etwas geändert hat: wenn du eine Einstellung speicherst, und einmal um Mitternacht. Also etwa einmal am Tag, das schont den Flash-Speicher.</p>
+</div>
+</section>
+
+<section id="tips">
+<h2><span class="en">Tips</span><span class="de">Tipps</span></h2>
+<div class="en">
+<h3 id="flash">Run the program from the flash (saves RAM)</h3>
+<p>Normally TinyC copies the whole program into the RAM. Since TinyC 1.6.87 a program can stay in the flash and run from there. That frees about its own size: 40 to 55 KB with the chart programs. It helps most on an ESP32 or C3 without PSRAM, for example when the <a href="#ftp">FTP-Backup</a> stops with <code>-12</code>. On the C3 the program runs about 5&nbsp;% slower, you won't notice that with a meter.</p>
+<p>For this the device needs a plugin partition. It can be added later:</p>
+<ol>
+<li><b>Save your files first</b>, the file system is formatted: <b>Tools &rarr; Manage File System</b>, download all files, above all the <code>.pvs</code> files, <code>tc_options.cfg</code> and <code>sml_meter.def</code>.</li>
+<li>In the console: <code>chkpt a2</code> (not <code>TinyCChkpt</code>). This adds a plugin partition of 128 KB and takes the space from the file system. The device restarts, the Tasmota settings stay.</li>
+<li>Upload your files again (<b>Manage File System</b>) and restart once (<code>Restart 1</code>), so the programs come back.</li>
+<li>On <b>Tools &rarr; TinyC Console</b> every slot shows where its program lives: &#x1F4BE; file system, &#x26A1; flash. Click &#x1F4BE; and confirm: the program moves into the flash and keeps running, with its settings and data. Click &#x26A1; to move it back.</li>
+</ol>
+<p>How much RAM a slot holds is shown next to it (<code>RAM 47 kB</code>).</p>
+</div>
+<div class="de">
+<h3>Programm aus dem Flash starten (spart RAM)</h3>
+<p>Normalerweise kopiert TinyC das ganze Programm in den RAM. Ab TinyC 1.6.87 kann ein Programm im Flash bleiben und direkt von dort laufen. Das macht ungefähr seine eigene Größe frei, bei den Diagramm-Programmen 40 bis 55 KB. Das hilft vor allem auf einem ESP32 oder C3 ohne PSRAM, zum Beispiel wenn das <a href="#ftp">FTP-Backup</a> mit <code>-12</code> abbricht. Auf dem C3 läuft das Programm etwa 5&nbsp;% langsamer, beim Zähler merkst du davon nichts.</p>
+<p>Dafür braucht das Gerät eine Plugin-Partition. Die kannst du nachträglich anlegen:</p>
+<ol>
+<li><b>Vorher deine Dateien sichern</b>, das Dateisystem wird formatiert: <b>Tools &rarr; Manage File System</b>, alle Dateien herunterladen, vor allem die <code>.pvs</code>-Dateien, <code>tc_options.cfg</code> und <code>sml_meter.def</code>.</li>
+<li>In der Konsole: <code>chkpt a2</code> (nicht <code>TinyCChkpt</code>). Das legt eine Plugin-Partition mit 128 KB an und nimmt den Platz vom Dateisystem. Das Gerät startet neu, die Tasmota-Einstellungen bleiben.</li>
+<li>Die Dateien wieder hochladen (<b>Manage File System</b>) und einmal neu starten (<code>Restart 1</code>), damit die Programme wieder laufen.</li>
+<li>Unter <b>Tools &rarr; TinyC Console</b> zeigt jeder Slot, wo sein Programm liegt: &#x1F4BE; Dateisystem, &#x26A1; Flash. Klick auf &#x1F4BE; und bestätige: Das Programm wandert in den Flash und läuft weiter, mit seinen Einstellungen und Daten. Mit &#x26A1; holst du es zurück.</li>
+</ol>
+<p>Wie viel RAM ein Slot belegt, steht direkt daneben (<code>RAM 47 kB</code>).</p>
 </div>
 </section>
 
