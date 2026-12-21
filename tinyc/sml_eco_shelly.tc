@@ -13,7 +13,7 @@
 #include "pv_switch_common.tc"
 #include "eco_shelly_common.tc"
 
-char sml_vers[] = "25.11.2026 21:44";
+char sml_vers[] = "21.12.2026 11:13";
 
 // ─── Settings ──────────────────────────────────────────────────────────────
 persist int sml_sndpwr;      // 1 = publish PwrAvg via MQTT
@@ -51,6 +51,8 @@ void EverySecond() {
         do_reset = 0;
     }
 
+    // Firmware before 21.12.2026: tasm_uptime restarts at 0 after 49.7 days (issue #79)
+    if (tasm_uptime < sml_pwr_last) sml_pwr_last = tasm_uptime;
     if (tasm_uptime - sml_pwr_last >= 5) {
         sml_pwr_last = tasm_uptime;
         sml_pwravg = (0.9 * sml_pwravg) + (0.1 * smlGet(1));

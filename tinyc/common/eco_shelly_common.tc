@@ -346,6 +346,9 @@ void esTick() {
     }
 
     if (es_throttle < 1) es_throttle = 1;
+    // Firmware before 21.12.2026: tasm_uptime restarts at 0 after 49.7 days (issue #79)
+    if (tasm_uptime < es_last_upd) es_last_upd = tasm_uptime;
+    if (tasm_uptime < es_req) es_req = tasm_uptime;
     if (tasm_uptime - es_last_upd < es_throttle) return;
     es_last_upd = tasm_uptime;
 

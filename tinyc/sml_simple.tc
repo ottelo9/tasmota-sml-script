@@ -13,7 +13,7 @@
 #include "sml_modbus_common.tc"
 #include "pv_switch_common.tc"
 
-char sml_vers[] = "15.11.2026 20:07";
+char sml_vers[] = "21.12.2026 10:58";
 
 // ─── Settings ──────────────────────────────────────────────────────────────
 persist int  sml_sndpwr;         // 1 = publish PwrAvg via MQTT
@@ -50,6 +50,8 @@ void EverySecond() {
     }
 
     // smlPublish: runtime topic, log level 3, reports a changed rc once.
+    // Firmware before 21.12.2026: tasm_uptime restarts at 0 after 49.7 days (issue #79)
+    if (tasm_uptime < sml_pwr_last) sml_pwr_last = tasm_uptime;
     if (tasm_uptime - sml_pwr_last >= 5) {
         sml_pwr_last = tasm_uptime;
         sml_pwravg = (0.9 * sml_pwravg) + (0.1 * smlGet(1));
